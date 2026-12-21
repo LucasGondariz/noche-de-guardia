@@ -1,0 +1,84 @@
+[
+  {
+    "orden": 1,
+    "publicado": true,
+    "empresa": "Meridiana",
+    "rol": "Supervisor de NOC",
+    "desde": "dic. 2025",
+    "hasta": "Actualidad",
+    "resumen": "Supervisión y mejora continua de un NOC 24/7 que monitorea redes multi-sucursal de clientes del sector bancario.",
+    "logros": [
+      {
+        "titulo": "Equipo",
+        "texto": "Coordinación del equipo NOC 24/7 para dos clientes del sector bancario: turnos, guardias y coberturas, capacitación y selección de nuevos integrantes."
+      },
+      {
+        "titulo": "Monitoreo",
+        "texto": "Implementación de dashboards en Zabbix, alta de equipos, desarrollo de templates y configuración de triggers y alertas para una red multi-sucursal."
+      },
+      {
+        "titulo": "Operación",
+        "texto": "Diseño de procesos, escalamientos y operatoria del NOC para un cliente del sector bancario, con estandarización de procedimientos y documentación técnica."
+      },
+      {
+        "titulo": "Transición operativa",
+        "texto": "Coordiné la adopción de la nueva plataforma de gestión de incidentes de un banco internacional junto a su equipo regional: migración de las alertas críticas desde Opsgenie, rediseño de las bandejas de la ticketera con sus procesos y tiempos, nueva matriz de escalamiento y reorganización de las guardias."
+      },
+      {
+        "titulo": "Reportes",
+        "texto": "Elaboración de reportes diarios (incidentes abiertos por grupo y tiempos de respuesta) y mensuales para el cliente (cumplimiento de SLA y resúmenes de gestión)."
+      }
+    ],
+    "stack": [
+      "Zabbix",
+      "FortiGate",
+      "GLPI",
+      "ServiceNow",
+      "n8n",
+      "Google Cloud"
+    ]
+  },
+  {
+    "orden": 2,
+    "publicado": true,
+    "empresa": "COS Mantenimiento",
+    "rol": "Operador NOC",
+    "desde": "dic. 2019",
+    "hasta": "dic. 2025",
+    "resumen": "Monitoreo y continuidad de una red bancaria y de datacenter.",
+    "logros": [
+      {
+        "titulo": "Incidentes",
+        "texto": "Monitoreo, análisis y resolución proactiva y reactiva de fallas; detección, seguimiento y escalamiento de incidentes."
+      },
+      {
+        "titulo": "Proveedores",
+        "texto": "Coordinación continua con proveedores de telecomunicaciones."
+      },
+      {
+        "titulo": "Equipos",
+        "texto": "Gestión básica de equipos Cisco y altas, bajas y modificaciones de equipos en el inventario."
+      }
+    ],
+    "stack": [
+      "Zabbix",
+      "Spectrum",
+      "ITMetro",
+      "ServiceNow",
+      "BMC Remedy",
+      "Opsgenie",
+      "Cisco"
+    ]
+  },
+  {
+    "orden": 3,
+    "publicado": true,
+    "empresa": "Marketing One Argentina",
+    "rol": "Soporte IT",
+    "desde": "dic. 2018",
+    "hasta": "dic. 2019",
+    "resumen": "",
+    "logros": [],
+    "stack": []
+  }
+]

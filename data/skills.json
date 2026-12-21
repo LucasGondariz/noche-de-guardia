@@ -1,0 +1,57 @@
+{
+  "dominios": [
+    {
+      "nombre": "Redes y seguridad",
+      "items": [
+        "FortiGate / FortiManager",
+        "SD-WAN",
+        "Cisco IOS",
+        "Netskope (SSE / SWG)",
+        "SNMP",
+        "Alta disponibilidad (HA)"
+      ]
+    },
+    {
+      "nombre": "Monitoreo",
+      "items": [
+        "Zabbix: templates, triggers y LLD",
+        "Mapas de red y dashboards",
+        "Proxies y monitoreo distribuido",
+        "Monitoreo de enlaces y servicios externos"
+      ]
+    },
+    {
+      "nombre": "Automatización e IA",
+      "items": [
+        "n8n",
+        "Docker",
+        "Google Cloud",
+        "Vertex AI / agentes de IA",
+        "APIs REST",
+        "JavaScript"
+      ]
+    },
+    {
+      "nombre": "Gestión de servicios",
+      "items": [
+        "GLPI",
+        "ServiceNow",
+        "SLA y escalamientos",
+        "Reportes y Looker Studio",
+        "Coordinación de guardias 24/7"
+      ]
+    }
+  ],
+  "formacion": [
+    {
+      "titulo": "Tecnicatura en Desarrollo de Software",
+      "institucion": "ISTEA",
+      "estado": "En curso · desde 2024"
+    },
+    {
+      "titulo": "Ingeniería en Informática",
+      "institucion": "Universidad Nacional de Avellaneda",
+      "estado": "2013 – 2018"
+    }
+  ]
+}

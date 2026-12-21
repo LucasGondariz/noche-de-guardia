@@ -1,0 +1,119 @@
+[
+  {
+    "id": "meribot",
+    "orden": 1,
+    "publicado": true,
+    "nombre": "Meribot",
+    "subtitulo": "Alertas con contexto y tickets en un clic",
+    "categoria": "Automatización",
+    "resumen": "Bot de notificaciones que clasifica las alertas de monitoreo según su criticidad, las entrega al equipo por mensajería y permite generar el ticket con un solo clic.",
+    "problema": "Las alertas llegaban sin contexto y los tickets se cargaban manualmente, lo que demoraba la atención.",
+    "solucion": "Integración de Zabbix con n8n (Docker sobre Google Cloud). Cada alerta se enriquece con los datos del sitio, se notifica por Telegram y Discord, y el ticket en GLPI se genera desde el mismo mensaje. Ante caídas masivas, las alertas se agrupan en un único resumen.",
+    "resultado": "Mejora en los tiempos de atención y gestión de incidentes, con tickets generados en un clic y sin carga manual.",
+    "impacto": "Mejora en tiempos de atención y gestión",
+    "stack": [
+      "Zabbix",
+      "n8n",
+      "Docker",
+      "Google Cloud",
+      "Telegram",
+      "Discord",
+      "GLPI API"
+    ],
+    "flujo": [
+      "Zabbix detecta el evento",
+      "n8n enriquece la alerta",
+      "Aviso en Telegram / Discord",
+      "Ticket en GLPI con un clic"
+    ],
+    "modulos": []
+  },
+  {
+    "id": "merichat",
+    "orden": 2,
+    "publicado": true,
+    "nombre": "MeriChat",
+    "subtitulo": "Asistente de operación con IA",
+    "categoria": "IA aplicada",
+    "resumen": "Asistente conversacional para el equipo del NOC que resuelve consultas de gestión, consultas técnicas e instructivos.",
+    "problema": "Para responder una consulta, el operador debía buscar en distintas tablas, documentos y en Zabbix.",
+    "solucion": "Las consultas frecuentes se resuelven de forma determinista desde un menú; las abiertas las analiza e interpreta un agente de IA, que consulta el estado de los equipos en Zabbix y una base histórica de alertas.",
+    "resultado": "Mayor independencia del operador y menores tiempos de gestión. Además, genera informes de los eventos ocurridos a partir del historial, con el consumo de IA registrado por consulta.",
+    "impacto": "Mayor independencia del operador y menores tiempos de gestión",
+    "stack": [
+      "Zabbix API",
+      "n8n",
+      "Google Cloud",
+      "Vertex AI",
+      "Base histórica de alertas",
+      "HTML / JS"
+    ],
+    "flujo": [
+      "Consulta del operador",
+      "Menú de respuestas o agente de IA",
+      "Zabbix + historial de alertas",
+      "Respuesta o informe"
+    ],
+    "modulos": []
+  },
+  {
+    "id": "meriwa",
+    "orden": 3,
+    "publicado": true,
+    "nombre": "MeriWA",
+    "subtitulo": "Estado del sitio por WhatsApp",
+    "categoria": "Atención al cliente",
+    "resumen": "Canal de atención por WhatsApp donde el cliente consulta el estado en vivo de su sitio y pide asistencia técnica.",
+    "problema": "Para conocer el estado de su sitio, el cliente dependía de una consulta al NOC.",
+    "solucion": "Identifica al usuario registrado, consulta el monitoreo multi-sucursal en Zabbix y devuelve un resumen de enlaces, latencia y pérdida de paquetes, con aviso de \"posible revisión\" si algún valor supera el umbral. Un botón arma el pedido de asistencia con los datos ya cargados.",
+    "resultado": "Autoservicio para el cliente, con el objetivo de reducir las consultas manuales al NOC.",
+    "impacto": "Autoservicio 24/7",
+    "stack": [
+      "WhatsApp Cloud API",
+      "n8n",
+      "Zabbix API",
+      "Web mobile"
+    ],
+    "flujo": [
+      "Mensaje del cliente",
+      "Validación del usuario",
+      "Estado en Zabbix",
+      "Resumen y pedido de asistencia"
+    ],
+    "modulos": []
+  },
+  {
+    "id": "meriboard",
+    "orden": 4,
+    "publicado": true,
+    "nombre": "MeriBoard",
+    "subtitulo": "Portal de gestión del NOC",
+    "categoria": "Gestión",
+    "resumen": "Portal web interno que reúne los tableros de gestión del NOC en un solo lugar, con acceso protegido.",
+    "problema": "La información de gestión estaba repartida entre la ticketera, planillas y correos de proveedores.",
+    "solucion": "Portal servido desde n8n, con tres módulos que se actualizan en vivo a partir de los datos de la operación.",
+    "resultado": "Una vista única del estado de la ticketera, el consumo de IA y los cambios programados de los proveedores, sin consultar cada sistema por separado.",
+    "impacto": "Visión operativa unificada",
+    "stack": [
+      "n8n",
+      "GLPI API",
+      "HTML / JS",
+      "Google Cloud"
+    ],
+    "flujo": [],
+    "modulos": [
+      {
+        "nombre": "Consumo de IA",
+        "texto": "Panel con el consumo de tokens de Meribot y MeriChat, por origen y por consulta."
+      },
+      {
+        "nombre": "Incidencias dinámicas",
+        "texto": "Estado de la ticketera en vivo, a partir de los tickets de GLPI."
+      },
+      {
+        "nombre": "Seguimiento de CRQ",
+        "texto": "Control de los cambios programados informados por los proveedores."
+      }
+    ]
+  }
+]

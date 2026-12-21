@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una noche de guardia</title>
+<meta name="claude:search" content="Portfolio interactivo de un supervisor de NOC contado como una noche de guardia. Una ciudad en 3D de madrugada pierde un enlace y, al bajar, se vive el incidente con cuatro herramientas propias hasta el amanecer. Después siguen los proyectos, la experiencia y el contacto.">
+<style>
+@font-face{font-family:Archivo;src:url(lib/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--n:#07111F;--p:#0C1B2F;--l:#2A405C;--s:#B4C6DA;--sol:#FFB547;--rojo:#FF5A48;--ink:#0C1A2C;--mu:#4B5D72;--d:#E7EFF6;--dl:#BFCEDC;--br:#B93A0C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--n);color:#fff;font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,.big{font-stretch:120%;font-weight:750;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.nogl #c{background:linear-gradient(#050B16,#152A47 70%,#6B4A3A)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:6;color:#fff;transition:color .3s,background .3s}
+.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.top b{font-weight:700}
+.top .h{font-weight:700;font-stretch:112%;font-variant-numeric:tabular-nums;font-size:20px;background:rgba(7,17,31,.72);border-radius:99px;padding:4px 16px}
+.top a{justify-self:end;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;padding:10px 0}
+.top.claro{color:var(--ink)}.top.dia{color:var(--ink);background:var(--d)}.top.dia .h{background:var(--ink);color:#fff}
+section{position:relative;z-index:1}
+.b{height:165vh;height:165svh}
+.b .w{height:100%}
+.hero{height:135vh;height:135svh}
+.hero .in{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:620px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,31,.82),rgba(7,17,31,.35) 48%,transparent 70%);pointer-events:none}
+.hero h1{font-size:clamp(46px,7.2vw,104px);line-height:.92}
+.hero p{font-size:20px;line-height:1.45;margin-top:22px;max-width:35ch;color:#E3ECF5}
+.hero .r{font-weight:650;color:var(--sol);margin-top:18px;font-size:19px}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;background:rgba(7,17,31,.6);border:1.5px solid #6D86A3;color:#fff}
+.btn.p{background:var(--sol);border-color:var(--sol);color:#241500}
+.pa{position:sticky;top:var(--t,20vh);width:min(480px,100%);background:rgba(9,20,36,.93);border:1px solid var(--l);border-radius:20px;padding:28px}
+.pa h2{font-size:clamp(28px,3vw,38px);line-height:1.04}
+.pa .t{color:var(--s);margin-top:12px}
+.pa .ho{font-weight:700;color:var(--sol);font-variant-numeric:tabular-nums;margin-bottom:8px;font-size:17px}
+.pa.cl{background:rgba(255,255,255,.96);color:var(--ink);border-color:#fff}.pa.cl .t{color:var(--mu)}.pa.cl .ho{color:var(--br)}
+.ej{font-size:14px;color:var(--s);margin-top:16px}
+.ms{background:#17293F;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:16px}
+.ms b{font-weight:700}.ms span{display:block;color:var(--s)}
+.ms .no{color:var(--rojo);font-weight:650;display:inline}.ms .si{color:#7FE0AE;font-weight:650;display:inline}
+.tk{width:100%;min-height:50px;margin-top:12px;border-radius:10px;border:0;background:var(--sol);color:#241500;font-weight:750;transition:background .25s,color .25s}
+.tk[disabled]{background:#1E5B43;color:#fff;cursor:default}
+@media(prefers-reduced-motion:no-preference){.tk:not([disabled]){animation:la 1.8s infinite}}
+@keyframes la{0%{box-shadow:0 0 0 0 rgba(255,181,71,.55)}80%,100%{box-shadow:0 0 0 14px rgba(255,181,71,0)}}
+.qs{display:grid;gap:8px;margin-top:16px}
+.qs button{text-align:left;min-height:46px;padding:10px 16px;border-radius:12px;border:1.5px solid #4A6586;background:none;font-weight:600}
+.qs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.pa .big{font-size:clamp(66px,9vw,120px);line-height:.88;color:var(--sol);margin-top:4px}
+.bar{height:12px;border-radius:9px;background:#35506F;margin-top:20px;position:relative}.bar::before{content:"";position:absolute;inset:0 75% 0 0;border-radius:9px;background:var(--sol)}
+.bl{display:flex;justify-content:space-between;font-size:15px;color:var(--s);margin-top:7px}
+.pa img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--dl);margin-top:16px}
+@media(max-width:899px){.top .w{height:56px}.top b{font-size:16px}.top a{font-size:16px}.top .h{font-size:18px;padding:3px 13px}
+.hero .in{justify-content:flex-end;padding-bottom:28px}.hero::before{background:linear-gradient(transparent 22%,rgba(7,17,31,.88) 62%)}
+.hero h1{font-size:clamp(44px,14.2vw,64px)}.hero p{font-size:18px;margin-top:12px}.hero .r{margin-top:12px;font-size:17.5px}.cta{margin-top:20px;flex-wrap:nowrap}.cta .btn{padding:0 16px}.cta .p{flex:1}
+.pa{padding:20px;border-radius:18px}.pa .t{margin-top:8px;font-size:16px;line-height:1.42}.ms{margin-top:12px;padding:12px 14px;font-size:15.5px}.ej{margin-top:10px}.pa .ho{margin-bottom:4px}}
+@media(max-width:380px){.top b{font-size:14.5px}.top .h{font-size:16px;padding:3px 10px}.top a{font-size:15px}}
+</style>
+<header class="top" id="top"><div class="w"><b>Lucas Gondariz</b><span class="h" id="h" aria-hidden="true">03:11</span><a href="#proyectos">Ir al CV</a></div></header>
+
+<main>
+<section class="hero" data-k="0"><div class="w"><div class="in">
+  <h1>Lucas Gondariz</h1>
+  <p class="r">Supervisor de NOC en Buenos Aires</p>
+  <p>Mantengo redes bancarias en marcha las 24 horas y construyo las herramientas que usa mi equipo.</p>
+  <div class="cta"><a class="btn p" href="#n1">Vivir una guardia</a><a class="btn" href="#contacto">Contacto</a></div>
+</div></div></section>
+
+<section class="b" data-k="1" id="n1"><div class="w"><div class="pa"><p class="ho">03:12</p><h2>Se cae el enlace de una sucursal</h2><p class="t">Zabbix detecta la falla. Antes, la alerta llegaba sin contexto y el ticket se cargaba a mano.</p><p class="ej">Incidente de ejemplo, con datos ficticios.</p></div></div></section>
+
+<section class="b" data-k="2"><div class="w"><div class="pa"><p class="ho">03:13</p><h2>Meribot avisa con todo lo necesario</h2><div class="ms"><b>sucursal-042: enlace principal caído</b><span>Criticidad alta. Sitio y proveedor adjuntos.</span><button class="tk" id="tk">Crear ticket</button></div><p class="t" id="tt" aria-live="polite">Tu turno: tocá el botón.</p></div></div></section>
+
+<section class="b" data-k="3"><div class="w"><div class="pa"><p class="ho">03:16</p><h2>El operador le pregunta a MeriChat</h2><p class="t">Un agente de IA que consulta Zabbix y el historial de alertas.</p><div class="qs" id="qs"><button aria-pressed="true">¿Responde el enlace secundario?</button><button aria-pressed="false">¿Hubo cortes antes en este sitio?</button></div><div class="ms" id="an" aria-live="polite"></div></div></div></section>
+
+<section class="b" data-k="4"><div class="w"><div class="pa"><p class="ho">03:21</p><h2>El cliente ya sabe qué pasa</h2><p class="t">Consulta el estado de su sitio por WhatsApp con MeriWA, sin llamar al NOC.</p><div class="ms"><b>Estado de tu sucursal</b><div>Enlace principal: <span class="no">caído</span></div><div>Enlace secundario: <span class="si">OK</span></div><div>Temperatura: <span class="si">OK</span></div></div></div></div></section>
+
+<section class="b" data-k="5"><div class="w"><div class="pa"><p class="ho">03:27</p><h2 class="big">15 min</h2><p class="t">Es el tiempo promedio de gestión por ticket. Antes de estas mejoras era de 1 hora.</p><div class="bar" aria-hidden="true"></div><div class="bl" aria-hidden="true"><span>Ahora</span><span>Antes, 1 hora</span></div></div></div></section>
+
+<section class="b" data-k="6"><div class="w"><div class="pa cl"><p class="ho">08:00</p><h2>Amanece y la noche ya está en MeriBoard</h2><img src="img/board.jpg" alt="Tablero de MeriBoard con tickets del período y volumen mensual" width="885" height="498"><p class="t">Tickets, consumo de IA y cambios de proveedores en un solo portal.</p></div></div></section>
+
+<style>
+.dia-s{background:var(--d);color:var(--ink);padding:110px 0 100px}
+.dia-s h2{font-size:clamp(34px,5vw,64px)}
+.sub{color:var(--mu);margin-top:14px;font-size:18px;max-width:52ch}
+.pr{margin-top:40px;border-top:2px solid var(--ink)}
+.pr button{display:grid;grid-template-columns:1.1fr 1.3fr auto;gap:8px 32px;align-items:center;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--dl);padding:24px 0;transition:padding .25s,background .25s}
+.pr b{font-size:clamp(32px,4.4vw,56px);font-stretch:120%;font-weight:750;letter-spacing:-.035em;line-height:1}
+.pr span{font-size:18px;color:var(--mu)}.pr span strong{display:block;color:var(--ink);font-weight:700}
+.pr i{font-style:normal;font-weight:700;color:var(--br);text-decoration:underline;text-underline-offset:5px}
+@media(hover:hover){.pr button:hover{background:#fff;padding-inline:20px}}
+.ex{margin-top:100px}.j{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:34px 0;border-top:1px solid var(--dl)}.ex h2+ol{margin-top:36px}
+.j .f{color:var(--mu)}.j h3{font-size:27px;letter-spacing:-.02em;line-height:1.15;font-stretch:108%}.j .em{font-weight:650}.j .rs{color:var(--mu);margin-top:6px;max-width:62ch}
+.j dl{display:grid;grid-template-columns:150px 1fr;gap:10px 20px;margin-top:18px;max-width:800px;font-size:16.5px}dt{font-weight:700}
+summary{cursor:pointer;font-weight:700;margin-top:12px;min-height:32px;color:var(--br)}
+.kn{display:grid;grid-template-columns:1.5fr 1fr;gap:72px;margin-top:90px}.kn h2{font-size:clamp(28px,3.4vw,42px)}.kn dl{margin-top:24px}.kn dl div{padding:15px 0;border-top:1px solid var(--dl)}.kn dd{color:var(--mu);font-size:16.5px}
+@media(min-width:900px){summary{display:none}}
+@media(max-width:899px){.dia-s{padding:80px 0 70px}.pr button{grid-template-columns:1fr auto;padding:20px 0}.pr span{grid-column:1/-1;grid-row:2;font-size:16.5px}.j{grid-template-columns:1fr;gap:4px;padding:24px 0}.j dl{grid-template-columns:1fr;gap:2px}.j dd{margin-bottom:12px;color:var(--mu)}.kn{grid-template-columns:1fr;gap:52px;margin-top:64px}.ex{margin-top:72px}}
+.fin{height:125vh;height:125svh;display:flex;align-items:flex-end}
+.fin .in{padding-bottom:9vh}.fin::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--d),transparent 22%,transparent 45%,rgba(7,17,31,.86) 85%)}
+.fin .w{position:relative}.fin h2{font-size:clamp(34px,5vw,64px);max-width:16ch}
+.fin .m{display:inline-block;font-size:clamp(23px,3.6vw,42px);font-weight:700;font-stretch:112%;letter-spacing:-.02em;margin-top:22px;color:var(--sol);text-underline-offset:8px;text-decoration-thickness:3px}
+dialog{border:0;padding:0;width:min(860px,100% - 32px);max-height:88dvh;border-radius:20px;color:var(--ink);background:#fff}dialog::backdrop{background:rgba(7,17,31,.75)}
+.d{padding:32px 36px 38px}.d header{display:flex;justify-content:space-between;gap:16px;align-items:start}.d h2{font-size:38px}.d .q{font-weight:650;font-size:18px;margin-top:8px}
+.x{flex:none;border:1.5px solid var(--dl);background:#fff;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.fl li{background:var(--d);border-radius:10px;padding:9px 13px;font-size:15.5px;font-weight:600}
+.d dl{display:grid;grid-template-columns:110px 1fr;gap:14px 20px;margin-top:24px}.g{display:grid;gap:14px;margin-top:24px}.g img{width:100%;height:auto;border:1px solid var(--dl);border-radius:10px;display:block}
+@media(max-width:640px){dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:92dvh}.d{padding:22px 20px 30px}.d h2{font-size:32px}.d dl{grid-template-columns:1fr;gap:2px}.d dd{margin-bottom:12px}}
+</style>
+<section class="dia-s" id="proyectos" data-k="7"><div class="w">
+  <h2>Las herramientas de esa noche existen</h2><p class="sub">Las diseñé para el NOC donde trabajo. Tocá cualquiera para ver el problema, la solución y la tecnología.</p>
+  <div class="pr" id="pr"></div>
+  <div class="ex" id="experiencia"><h2>Experiencia</h2><ol id="tl"></ol></div>
+  <div class="kn"><div><h2>Con qué trabajo</h2><dl id="sk"></dl></div><div><h2>Formación</h2><dl id="fo"></dl></div></div>
+</div></section>
+<section class="fin" id="contacto" data-k="8"><div class="w"><div class="in"><h2>Vuelve la noche y todo sigue en línea</h2><a class="m" href="mailto:contacto@gondariz.com">contacto@gondariz.com</a><div class="cta"><a class="btn" href="https://www.linkedin.com/in/gondariz/">LinkedIn</a><a class="btn" href="https://github.com/LucasGondariz">GitHub</a></div></div></div></section>
+</main>
+<dialog id="dg" aria-labelledby="dt"><div class="d" id="d"></div></dialog>
+
+<script src="lib/three.min.js"></script>
+<script src="city.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// Contenido
+const J=n=>fetch(`data/${n}.json`).then(r=>r.json()),shots={meriwa:["meriwa-informe-1.jpg","meriwa-informe-2.jpg"],meriboard:["meriboard-glpi.jpg","meriboard-meristats.jpg"]};
+Promise.all([J("implementaciones"),J("experiencia"),J("skills")]).then(([im,ex,sk])=>{
+ $("pr").innerHTML=im.map(c=>`<button data-id="${c.id}"><b>${e(c.nombre)}</b><span><strong>${e(c.subtitulo)}</strong>${e(c.impacto)}</span><i>Ver</i></button>`).join("");
+ $("tl").innerHTML=ex.map(j=>`<li class="j"><div class="f">${e(j.desde)} – ${e(j.hasta)}</div><div><h3>${e(j.rol)}</h3><p class="em">${e(j.empresa)}</p>${j.resumen?`<p class="rs">${e(j.resumen)}</p>`:""}${j.logros.length?`<details ${innerWidth>899?"open":""}><summary>Qué hice</summary><dl>${j.logros.map(l=>`<dt>${e(l.titulo)}</dt><dd>${e(l.texto)}</dd>`).join("")}</dl></details>`:""}</div></li>`).join("");
+ $("sk").innerHTML=sk.dominios.map(d=>`<div><dt>${e(d.nombre)}</dt><dd>${d.items.map(e).join(", ")}</dd></div>`).join("");
+ $("fo").innerHTML=sk.formacion.map(f=>`<div><dt>${e(f.titulo)}</dt><dd>${e(f.institucion)}. ${e(f.estado)}</dd></div>`).join("");
+ const dg=$("dg");dg.onclick=v=>{if(v.target===dg)dg.close()};
+ $("pr").onclick=v=>{const b=v.target.closest("button");if(!b)return;const c=im.find(x=>x.id===b.dataset.id);
+  $("d").innerHTML=`<header><div><h2 id="dt">${e(c.nombre)}</h2><p class="q">${e(c.subtitulo)}</p></div><button class="x">Cerrar</button></header>${c.flujo.length?`<ol class="fl">${c.flujo.map(f=>`<li>${e(f)}</li>`).join("")}</ol>`:""}<dl><dt>Problema</dt><dd>${e(c.problema)}</dd><dt>Solución</dt><dd>${e(c.solucion)}</dd>${c.modulos.map(m=>`<dt>${e(m.nombre)}</dt><dd>${e(m.texto)}</dd>`).join("")}<dt>Resultado</dt><dd>${e(c.resultado)}</dd><dt>Tecnología</dt><dd>${c.stack.map(e).join(", ")}</dd></dl>${shots[c.id]?`<div class="g">${shots[c.id].map(s=>`<img src="img/${s}" alt="Captura de ${e(c.nombre)}">`).join("")}</div>`:""}`;
+  dg.showModal();dg.scrollTop=0;dg.querySelector(".x").onclick=()=>dg.close()};
+ medir();
+});
+// Interacciones de la guardia
+let ticket=false;const tk=$("tk");
+const crear=mano=>{if(ticket)return;ticket=true;tk.disabled=true;tk.textContent="Ticket #712 creado";$("tt").textContent=mano?"Un clic y listo. El ticket ya está en GLPI, con los datos cargados.":"El operador lo creó con un clic, con los datos ya cargados."};
+tk.onclick=()=>crear(true);
+const res=["<b>Sí, el secundario responde.</b><span>Sin pérdida de paquetes. El principal sigue caído desde las 03:12.</span>","<b>Sí, 2 cortes en 30 días.</b><span>Los dos en el enlace principal, según el historial de alertas.</span>"];
+const qb=[...$("qs").children],resp=i=>{qb.forEach((b,k)=>b.setAttribute("aria-pressed",k===i));$("an").innerHTML=res[i]};qb.forEach((b,i)=>b.onclick=()=>resp(i));resp(0);
+// Escena
+let city=null;try{city=crearCiudad($("c"))}catch(x){document.body.classList.add("nogl")}
+const secs=[...document.querySelectorAll("[data-k]")],pas=[...document.querySelectorAll(".pa")];let A=[],vw=0,vh=0,cv=0;
+function medir(){const w=innerWidth,h=innerHeight;
+ if(w!==vw||Math.abs(h-cv)>120){cv=h;city&&city.size(w,h);$("c").style.height=h+"px"}vw=w;vh=h;
+ pas.forEach(p=>p.style.setProperty("--t",(w<900?Math.max(64,h-p.offsetHeight-14):Math.max(80,(h-p.offsetHeight)/2))+"px"));
+ A=secs.map(s=>{const t=s.offsetTop,H=s.offsetHeight;return s.id==="proyectos"?t:s.id==="contacto"?t+H-h:t+(H-h)/2});A[0]=0}
+addEventListener("resize",medir);medir();document.fonts.ready.then(medir);
+const DIA=[0,0,0,0,0,.1,1,1,0],MIN=[191,192,193,196,201,207,480,480,1360];
+const mix=(L,k)=>{const i=Math.min(L.length-2,Math.floor(k));return L[i]+(L[i+1]-L[i])*(k-i)};
+const pos=y=>{let i=0;while(i<A.length-2&&y>=A[i+1])i++;let f=Math.max(0,Math.min(1,(y-A[i])/(A[i+1]-A[i]||1)));f=i===7?Math.max(0,1-(A[8]-y)/(vh*1.1)):Math.max(0,Math.min(1,(f-.2)/.6));return i+f};
+let k=0,mx=0,my=0,tx=0,ty=0,ult=0,t=0,ms=0,nf=0,ultH="",enc=quieto?400:0,onda=-99,arr=false;
+if(!quieto&&matchMedia("(hover:hover)").matches)addEventListener("pointermove",v=>{tx=v.clientX/innerWidth*2-1;ty=v.clientY/innerHeight*2-1});
+const paso=dt=>{const y=scrollY,o=pos(y);k=quieto?Math.round(o):Math.abs(o-k)>2.2?o:k+(o-k)*Math.min(1,dt*5);mx+=(tx-mx)*Math.min(1,dt*3);my+=(ty-my)*Math.min(1,dt*3);
+ if(k>2.62)crear(false);if(enc<400)enc+=dt*(18+enc*.9);
+ if(k>4.5&&k<6&&!arr&&!quieto){arr=true;onda=0}if(k<4.3)arr=false;if(onda>-9){onda+=dt*46;if(onda>170)onda=-99}
+ const ms=Math.round(mix(MIN,k)),hh=`${String(Math.floor(ms/60)).padStart(2,"0")}:${String(ms%60).padStart(2,"0")}`;if(hh!==ultH)$("h").textContent=ultH=hh;
+ const pr=secs[7],enDia=y+40>pr.offsetTop&&y+40<pr.offsetTop+pr.offsetHeight;$("top").classList.toggle("dia",enDia);
+ $('top').classList.toggle('claro',k>5.45&&k<7.3);
+ const tapado=y>pr.offsetTop&&y+vh<pr.offsetTop+pr.offsetHeight;
+ if(city&&!tapado)city.draw(k,mix(DIA,k),k<.6||k>4.5?0:ticket?2:1,t,mx,my,enc,onda);return !tapado};
+const loop=n=>{const dt=Math.min(.1,(n-ult)/1000||0);ult=n;if(!quieto)t+=dt;const vis=paso(dt);
+ if(vis&&nf<60&&nf>=0){nf++;if(nf>10)ms+=dt;if(nf===60&&ms/50>.03)city&&city.low()}requestAnimationFrame(loop)};
+window.__ver=(y,s)=>{scrollTo({top:y,behavior:"instant"});medir();t=s;k=pos(y);tx=ty=mx=my=0;enc=400;arr=true;onda=k>4.8&&k<5.2?34:-99;paso(0)};window.__A=()=>A;
+if(!window.__foto)requestAnimationFrame(loop);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=v=>{v.preventDefault();medir();const s=document.querySelector(a.getAttribute("href")),i=secs.indexOf(s);scrollTo({top:A[i]+(s.id==="proyectos"?2:0),behavior:quieto||i>1?"auto":"smooth"})});
+}
+</script>
+</body>
+</html>
