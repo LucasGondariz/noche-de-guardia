@@ -47,10 +47,9 @@ section{position:relative;z-index:1}
 .pa .t{color:var(--s);margin-top:12px}
 .pa .ho{font-weight:700;color:var(--sol);font-variant-numeric:tabular-nums;margin-bottom:8px;font-size:17px}
 .pa.cl{background:rgba(255,255,255,.96);color:var(--ink);border-color:#fff}.pa.cl .t{color:var(--mu)}.pa.cl .ho{color:var(--br)}
-.ej{font-size:14px;color:var(--s);margin-top:16px}
 .ms{background:#17293F;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:16px}
 .ms b{font-weight:700}.ms span{display:block;color:var(--s)}
-.ms .no{color:var(--rojo);font-weight:650;display:inline}.ms .si{color:#7FE0AE;font-weight:650;display:inline}
+.mc{color:var(--sol)}.ms .tr{color:var(--sol);font-weight:650;display:inline}.ms .si{color:#7FE0AE;font-weight:650;display:inline}
 .tk{width:100%;min-height:50px;margin-top:12px;border-radius:10px;border:0;background:var(--sol);color:#241500;font-weight:750;transition:background .25s,color .25s}
 .tk[disabled]{background:#1E5B43;color:#fff;cursor:default}
 @media(prefers-reduced-motion:no-preference){.tk:not([disabled]){animation:la 1.8s infinite}}
@@ -65,7 +64,7 @@ section{position:relative;z-index:1}
 @media(max-width:899px){.top .w{height:56px}.top b{font-size:16px}.top a{font-size:16px}.top .h{font-size:18px;padding:3px 13px}
 .hero .in{justify-content:flex-end;padding-bottom:28px}.hero::before{background:linear-gradient(transparent 22%,rgba(7,17,31,.88) 62%)}
 .hero h1{font-size:clamp(44px,14.2vw,64px)}.hero p{font-size:18px;margin-top:12px}.hero .r{margin-top:12px;font-size:17.5px}.cta{margin-top:20px;flex-wrap:nowrap}.cta .btn{padding:0 16px}.cta .p{flex:1}
-.pa{padding:20px;border-radius:18px}.pa .t{margin-top:8px;font-size:16px;line-height:1.42}.ms{margin-top:12px;padding:12px 14px;font-size:15.5px}.ej{margin-top:10px}.pa .ho{margin-bottom:4px}}
+.pa{padding:20px;border-radius:18px}.pa .t{margin-top:8px;font-size:16px;line-height:1.42}.ms{margin-top:12px;padding:12px 14px;font-size:15.5px}.pa .ho{margin-bottom:4px}}
 @media(max-width:380px){.top b{font-size:14.5px}.top .h{font-size:16px;padding:3px 10px}.top a{font-size:15px}}
 </style>
 <header class="top" id="top"><div class="w"><b>Lucas Gondariz</b><span class="h" id="h" aria-hidden="true">03:11</span><a href="#proyectos">Ir al CV</a></div></header>
@@ -78,19 +77,24 @@ section{position:relative;z-index:1}
   <div class="cta"><a class="btn p" href="#n1">Vivir una guardia</a><a class="btn" href="#contacto">Contacto</a></div>
 </div></div></section>
 
-<section class="b" data-k="1" id="n1"><div class="w"><div class="pa"><p class="ho">03:12</p><h2>Se cae el enlace de una sucursal</h2><p class="t">Zabbix detecta la falla. Antes, la alerta llegaba sin contexto y el ticket se cargaba a mano.</p><p class="ej">Incidente de ejemplo, con datos ficticios.</p></div></div></section>
+<section class="b" data-k="1" id="n1"><div class="w"><div class="pa"><p class="ho">03:12</p><h2>Se cae el enlace de una sucursal</h2><p class="t">Zabbix detecta la falla. Antes, la alerta llegaba sin contexto y el ticket se cargaba a mano.</p></div></div></section>
 
 <section class="b" data-k="2"><div class="w"><div class="pa"><p class="ho">03:13</p><h2>Meribot avisa con todo lo necesario</h2><div class="ms"><b>sucursal-042: enlace principal caído</b><span>Criticidad alta. Sitio y proveedor adjuntos.</span><button class="tk" id="tk">Crear ticket</button></div><p class="t" id="tt" aria-live="polite">Tu turno: tocá el botón.</p></div></div></section>
 
-<section class="b" data-k="3"><div class="w"><div class="pa"><p class="ho">03:16</p><h2>El operador le pregunta a MeriChat</h2><p class="t">Un agente de IA que consulta Zabbix y el historial de alertas.</p><div class="qs" id="qs"><button aria-pressed="true">¿Responde el enlace secundario?</button><button aria-pressed="false">¿Hubo cortes antes en este sitio?</button></div><div class="ms" id="an" aria-live="polite"></div></div></div></section>
+<section class="b" data-k="3"><div class="w"><div class="pa"><p class="ho">03:16</p><h2>El operador le pregunta a <span class="mc">MeriChat</span></h2><p class="t">Un agente de IA capaz de consultar Zabbix, realizar pruebas y leer el historial de incidencias.</p><div class="qs" id="qs"><button aria-pressed="true">¿Responde el enlace secundario?</button><button aria-pressed="false">¿Hubo cortes antes en este sitio?</button></div><div class="ms" id="an" aria-live="polite"></div></div></div></section>
 
-<section class="b" data-k="4"><div class="w"><div class="pa"><p class="ho">03:21</p><h2>El cliente ya sabe qué pasa</h2><p class="t">Consulta el estado de su sitio por WhatsApp con MeriWA, sin llamar al NOC.</p><div class="ms"><b>Estado de tu sucursal</b><div>Enlace principal: <span class="no">caído</span></div><div>Enlace secundario: <span class="si">OK</span></div><div>Temperatura: <span class="si">OK</span></div></div></div></div></section>
+<section class="b" data-k="4"><div class="w"><div class="pa"><p class="ho">03:21</p><h2>El cliente siempre informado</h2><p class="t">Consulta el estado de su sitio por WhatsApp con MeriWA, sin llamar al NOC.</p><div class="ms"><b>Estado de tu sucursal</b><div>Enlace principal: <span class="tr">en tratamiento por el NOC</span></div><div>Enlace secundario: <span class="si">OK</span></div><div>Temperatura: <span class="si">OK</span></div></div></div></div></section>
 
-<section class="b" data-k="5"><div class="w"><div class="pa"><p class="ho">03:27</p><h2 class="big">15 min</h2><p class="t">Es el tiempo promedio de gestión por ticket. Antes de estas mejoras era de 1 hora.</p><div class="bar" aria-hidden="true"></div><div class="bl" aria-hidden="true"><span>Ahora</span><span>Antes, 1 hora</span></div></div></div></section>
+<section class="b" data-k="5"><div class="w"><div class="pa"><p class="ho">03:27</p><h2 class="big">15 min</h2><p class="t">Es el tiempo promedio entre que llega la alerta, se analiza y se gestiona, todo asistido por estas aplicaciones.</p><div class="bar" aria-hidden="true"></div><div class="bl" aria-hidden="true"><span>Ahora</span><span>Antes, 1 hora</span></div></div></div></section>
 
-<section class="b" data-k="6"><div class="w"><div class="pa cl"><p class="ho">08:00</p><h2>Amanece y la noche ya está en MeriBoard</h2><img src="img/board.jpg" alt="Tablero de MeriBoard con tickets del período y volumen mensual" width="885" height="498"><p class="t">Tickets, consumo de IA y cambios de proveedores en un solo portal.</p></div></div></section>
+<section class="b" data-k="6"><div class="w"><div class="pa cl"><p class="ho">08:00</p><h2>Amanece y el reporte diario llega directo al mail</h2><img src="img/board.jpg" alt="Tablero de MeriBoard con tickets del período y volumen mensual" width="885" height="498"><p class="t"><b>MeriBoard:</b> un resumen de lo ocurrido en el último día, con las incidencias, los tickets en curso y los trabajos programados.</p></div></div></section>
+
+<!-- FESTEJO (broma temporal): para sacarlo, borrar esta sección, la línea de festejo.js y el archivo -->
+<section class="b" id="fiesta" data-k="7"><div class="w"><div class="pa fi"><h2>El sol brilla nuevamente sobre Meridiana</h2></div></div></section>
+<!-- /FESTEJO -->
 
 <style>
+.pa.fi{background:none;border:0;padding:0;width:min(560px,100%)}.pa.fi h2{font-size:clamp(38px,5.4vw,76px);line-height:.98;text-shadow:0 2px 30px rgba(7,17,31,.75),0 1px 3px rgba(7,17,31,.6)}
 .dia-s{background:var(--d);color:var(--ink);padding:110px 0 100px}
 .dia-s h2{font-size:clamp(34px,5vw,64px)}
 .sub{color:var(--mu);margin-top:14px;font-size:18px;max-width:52ch}
@@ -118,24 +122,25 @@ dialog{border:0;padding:0;width:min(860px,100% - 32px);max-height:88dvh;border-r
 .d dl{display:grid;grid-template-columns:110px 1fr;gap:14px 20px;margin-top:24px}.g{display:grid;gap:14px;margin-top:24px}.g img{width:100%;height:auto;border:1px solid var(--dl);border-radius:10px;display:block}
 @media(max-width:640px){dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:92dvh}.d{padding:22px 20px 30px}.d h2{font-size:32px}.d dl{grid-template-columns:1fr;gap:2px}.d dd{margin-bottom:12px}}
 </style>
-<section class="dia-s" id="proyectos" data-k="7"><div class="w">
+<section class="dia-s" id="proyectos" data-k="8"><div class="w">
   <h2>Las herramientas de esa noche existen</h2><p class="sub">Las diseñé para el NOC donde trabajo. Tocá cualquiera para ver el problema, la solución y la tecnología.</p>
   <div class="pr" id="pr"></div>
   <div class="ex" id="experiencia"><h2>Experiencia</h2><ol id="tl"></ol></div>
   <div class="kn"><div><h2>Con qué trabajo</h2><dl id="sk"></dl></div><div><h2>Formación</h2><dl id="fo"></dl></div></div>
 </div></section>
-<section class="fin" id="contacto" data-k="8"><div class="w"><div class="in"><h2>Vuelve la noche y todo sigue en línea</h2><a class="m" href="mailto:contacto@gondariz.com">contacto@gondariz.com</a><div class="cta"><a class="btn" href="https://www.linkedin.com/in/gondariz/">LinkedIn</a><a class="btn" href="https://github.com/LucasGondariz">GitHub</a></div></div></div></section>
+<section class="fin" id="contacto" data-k="9"><div class="w"><div class="in"><h2>Vuelve la noche y todo sigue en línea</h2><a class="m" href="mailto:contacto@gondariz.com">contacto@gondariz.com</a><div class="cta"><a class="btn" href="https://www.linkedin.com/in/gondariz/">LinkedIn</a><a class="btn" href="https://github.com/LucasGondariz">GitHub</a></div></div></div></section>
 </main>
 <dialog id="dg" aria-labelledby="dt"><div class="d" id="d"></div></dialog>
 
 <script src="lib/three.min.js"></script>
-<script src="city.js"></script>
+<script src="festejo.js?v=__VERSION__"></script><!-- FESTEJO -->
+<script src="city.js?v=__VERSION__"></script>
 <script>
 {
 const $=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
 // Contenido
-const J=n=>fetch(`data/${n}.json`).then(r=>r.json()),shots={meriwa:["meriwa-informe-1.jpg","meriwa-informe-2.jpg"],meriboard:["meriboard-glpi.jpg","meriboard-meristats.jpg"]};
+const J=n=>fetch(`data/${n}.json?v=__VERSION__`).then(r=>r.json()),shots={meriwa:["meriwa-informe-1.jpg","meriwa-informe-2.jpg"],meriboard:["meriboard-glpi.jpg","meriboard-meristats.jpg"]};
 Promise.all([J("implementaciones"),J("experiencia"),J("skills")]).then(([im,ex,sk])=>{
  $("pr").innerHTML=im.map(c=>`<button data-id="${c.id}"><b>${e(c.nombre)}</b><span><strong>${e(c.subtitulo)}</strong>${e(c.impacto)}</span><i>Ver</i></button>`).join("");
  $("tl").innerHTML=ex.map(j=>`<li class="j"><div class="f">${e(j.desde)} – ${e(j.hasta)}</div><div><h3>${e(j.rol)}</h3><p class="em">${e(j.empresa)}</p>${j.resumen?`<p class="rs">${e(j.resumen)}</p>`:""}${j.logros.length?`<details ${innerWidth>899?"open":""}><summary>Qué hice</summary><dl>${j.logros.map(l=>`<dt>${e(l.titulo)}</dt><dd>${e(l.texto)}</dd>`).join("")}</dl></details>`:""}</div></li>`).join("");
@@ -154,24 +159,24 @@ tk.onclick=()=>crear(true);
 const res=["<b>Sí, el secundario responde.</b><span>Sin pérdida de paquetes. El principal sigue caído desde las 03:12.</span>","<b>Sí, 2 cortes en 30 días.</b><span>Los dos en el enlace principal, según el historial de alertas.</span>"];
 const qb=[...$("qs").children],resp=i=>{qb.forEach((b,k)=>b.setAttribute("aria-pressed",k===i));$("an").innerHTML=res[i]};qb.forEach((b,i)=>b.onclick=()=>resp(i));resp(0);
 // Escena
-let city=null;try{city=crearCiudad($("c"))}catch(x){document.body.classList.add("nogl")}
+const FI=!!$("fiesta");let city=null;try{city=crearCiudad($("c"),FI&&window.crearFestejo)}catch(x){document.body.classList.add("nogl")}
 const secs=[...document.querySelectorAll("[data-k]")],pas=[...document.querySelectorAll(".pa")];let A=[],vw=0,vh=0,cv=0;
 function medir(){const w=innerWidth,h=innerHeight;
  if(w!==vw||Math.abs(h-cv)>120){cv=h;city&&city.size(w,h);$("c").style.height=h+"px"}vw=w;vh=h;
  pas.forEach(p=>p.style.setProperty("--t",(w<900?Math.max(64,h-p.offsetHeight-14):Math.max(80,(h-p.offsetHeight)/2))+"px"));
  A=secs.map(s=>{const t=s.offsetTop,H=s.offsetHeight;return s.id==="proyectos"?t:s.id==="contacto"?t+H-h:t+(H-h)/2});A[0]=0}
 addEventListener("resize",medir);medir();document.fonts.ready.then(medir);
-const DIA=[0,0,0,0,0,.1,1,1,0],MIN=[191,192,193,196,201,207,480,480,1360];
+const DIA=[0,0,0,0,0,.1,1,...(FI?[.64,.64]:[1]),0],MIN=[191,192,193,196,201,207,480,...(FI?[485,485]:[480]),1360],P=secs.findIndex(s=>s.id==="proyectos");
 const mix=(L,k)=>{const i=Math.min(L.length-2,Math.floor(k));return L[i]+(L[i+1]-L[i])*(k-i)};
-const pos=y=>{let i=0;while(i<A.length-2&&y>=A[i+1])i++;let f=Math.max(0,Math.min(1,(y-A[i])/(A[i+1]-A[i]||1)));f=i===7?Math.max(0,1-(A[8]-y)/(vh*1.1)):Math.max(0,Math.min(1,(f-.2)/.6));return i+f};
+const pos=y=>{let i=0;while(i<A.length-2&&y>=A[i+1])i++;let f=Math.max(0,Math.min(1,(y-A[i])/(A[i+1]-A[i]||1)));f=i===P?Math.max(0,1-(A[P+1]-y)/(vh*1.1)):Math.max(0,Math.min(1,(f-.2)/.6));return i+f};
 let k=0,mx=0,my=0,tx=0,ty=0,ult=0,t=0,ms=0,nf=0,ultH="",enc=quieto?400:0,onda=-99,arr=false;
 if(!quieto&&matchMedia("(hover:hover)").matches)addEventListener("pointermove",v=>{tx=v.clientX/innerWidth*2-1;ty=v.clientY/innerHeight*2-1});
 const paso=dt=>{const y=scrollY,o=pos(y);k=quieto?Math.round(o):Math.abs(o-k)>2.2?o:k+(o-k)*Math.min(1,dt*5);mx+=(tx-mx)*Math.min(1,dt*3);my+=(ty-my)*Math.min(1,dt*3);
  if(k>2.62)crear(false);if(enc<400)enc+=dt*(18+enc*.9);
  if(k>4.5&&k<6&&!arr&&!quieto){arr=true;onda=0}if(k<4.3)arr=false;if(onda>-9){onda+=dt*46;if(onda>170)onda=-99}
  const ms=Math.round(mix(MIN,k)),hh=`${String(Math.floor(ms/60)).padStart(2,"0")}:${String(ms%60).padStart(2,"0")}`;if(hh!==ultH)$("h").textContent=ultH=hh;
- const pr=secs[7],enDia=y+40>pr.offsetTop&&y+40<pr.offsetTop+pr.offsetHeight;$("top").classList.toggle("dia",enDia);
- $('top').classList.toggle('claro',k>5.45&&k<7.3);
+ const pr=secs[P],enDia=y+40>pr.offsetTop&&y+40<pr.offsetTop+pr.offsetHeight;$("top").classList.toggle("dia",enDia);
+ $('top').classList.toggle('claro',k>5.45&&k<(FI?6.55:7.3));
  const tapado=y>pr.offsetTop&&y+vh<pr.offsetTop+pr.offsetHeight;
  if(city&&!tapado)city.draw(k,mix(DIA,k),k<.6||k>4.5?0:ticket?2:1,t,mx,my,enc,onda);return !tapado};
 const loop=n=>{const dt=Math.min(.1,(n-ult)/1000||0);ult=n;if(!quieto)t+=dt;const vis=paso(dt);

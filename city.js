@@ -1,10 +1,10 @@
 // Ciudad en 3D: cuadrícula de manzanas, sucursales conectadas al NOC, noche -> amanecer.
 // Uso: const c = crearCiudad(canvas); c.set({k, dia, falla, tiempo}); c.draw()
-function crearCiudad(canvas) {
+function crearCiudad(canvas, festejo) {
   const T = THREE;
   const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, 0.5, 600);
-  const u = { dia: { value: 0 }, t: { value: 0 }, falla: { value: 0 }, tgt: { value: new T.Vector3(28, 0, -20) }, enc: { value: 400 }, onda: { value: -99 } };
+  const u = { dia: { value: 0 }, t: { value: 0 }, falla: { value: 0 }, tgt: { value: new T.Vector3(28, 0, -20) }, enc: { value: 400 }, onda: { value: -99 }, solY: { value: 0 } };
   const rnd = ((s) => () => ((s = (s * 16807) % 2147483647) / 2147483647))(77);
 
   // Color del aire: compartido por cielo, niebla y suelo
@@ -25,7 +25,7 @@ function crearCiudad(canvas) {
     uniforms: Object.assign({ inv: { value: new T.Matrix4() }, cw: { value: new T.Matrix4() } }, u), depthTest: false, depthWrite: false,
     vertexShader: `uniform mat4 inv, cw; varying vec3 d; void main(){ vec4 v = inv*vec4(position.xy,1.,1.); d = (cw*vec4(v.xyz/v.w,0.)).xyz; gl_Position = vec4(position.xy,1.,1.); }`,
     fragmentShader: AIRE + `
-      varying vec3 d; uniform float t;
+      varying vec3 d; uniform float t, solY;
       float h(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5); }
       void main(){
         vec3 n = normalize(d); float y = max(n.y,0.);
@@ -34,7 +34,7 @@ function crearCiudad(canvas) {
         vec2 g = vec2(atan(n.z,n.x)*70., n.y*110.); vec2 id = floor(g);
         float s = step(.965, h(id)) * smoothstep(.32,.0,length(fract(g)-.5));
         c += s * (.35+.65*h(id+3.)) * (.8+.2*sin(t*1.6+h(id)*40.)) * (1.-smoothstep(0.,.35,dia)) * smoothstep(.04,.3,y);
-        float sol = max(dot(n, normalize(vec3(1.,.02+.10*dia,-.1))),0.);
+        float sol = max(dot(n, normalize(vec3(1.,.02+.10*dia+solY,-.1))),0.);
         c += vec3(1.,.55,.28)*pow(sol,30.)*mix(.42,.10,smoothstep(.6,1.,dia))*smoothstep(.1,.6,dia) + vec3(.7,.6,.5)*smoothstep(.9990,.9994,sol)*smoothstep(.45,.7,dia);
         gl_FragColor = vec4(c,1.);
       }` }));
@@ -73,6 +73,7 @@ function crearCiudad(canvas) {
     const esNoc = Math.round(NOC.x / 8) === i && Math.round(NOC.z / 8) === j;
     if (s >= 0) { suc[s] = [X, Z]; B.push([X, Z, 3.6, 3.6, s ? 2.6 + rnd() * 1.4 : 3.4, s ? 1 : 2]); continue; }
     if (esNoc) { NOC.set(X, 0, Z); B.push([X, Z, 3.4, 3.4, 9.5, 3]); continue; }
+    if (festejo && i === 5 && j === 1) { B.push([X, Z, 5, 5, 12.5, 0]); continue; } // terraza del festejo
     if (rnd() < 0.05) continue; // plaza
     for (const a of [-1, 1]) for (const b of [-1, 1]) {
       const wx = 2.1 + rnd() * 0.7, wz = 2.1 + rnd() * 0.7;
@@ -176,6 +177,8 @@ function crearCiudad(canvas) {
     [V(-46, 15, 9), V(40, 7, -3)],
     [V(-50, 24, 40), V(6, 4, -6)],
   ];
+  const fiesta = festejo && festejo(T, scene, u, px, AIRE + NIEBLA);
+  if (fiesta) K.splice(7, 1, fiesta.toma, fiesta.toma);
   const cp = new T.Vector3(), ct = new T.Vector3(); let W = 0, H = 0, mov = false;
   const api = {
     low() { r.setPixelRatio(1); r.setSize(W, H, false); px.value = H / 900; },
@@ -193,7 +196,9 @@ function crearCiudad(canvas) {
       const i = Math.max(0, Math.min(K.length - 2, Math.floor(k))); let f = Math.max(0, Math.min(1, k - i)); f = f * f * (3 - 2 * f);
       cp.lerpVectors(K[i][0], K[i + 1][0], f); ct.lerpVectors(K[i][1], K[i + 1][1], f);
       cp.y += Math.sin(f * Math.PI) * Math.min(14, K[i][0].distanceTo(K[i + 1][0]) * 0.16);
-      cp.x += mx * 1.6 + Math.sin(t * 0.11) * 0.7; cp.y += my * 0.9;
+      const q = fiesta ? 1 - 0.85 * Math.max(0, 1 - Math.abs(k - 7)) : 1; // menos deriva en la toma cercana
+      cp.x += (mx * 1.6 + Math.sin(t * 0.11) * 0.7) * q; cp.y += my * 0.9 * q;
+      if (fiesta) { fiesta.ver(k); u.solY.value = 0.155 * Math.max(0, 1 - Math.abs(k - 7)); }
       cam.position.copy(cp); cam.lookAt(ct); cam.updateMatrixWorld();
       sky.material.uniforms.inv.value.copy(cam.projectionMatrixInverse); sky.material.uniforms.cw.value.copy(cam.matrixWorld);
       u.dia.value = dia; u.falla.value = falla; u.t.value = t; r.render(scene, cam);
