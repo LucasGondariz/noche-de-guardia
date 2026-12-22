@@ -73,7 +73,7 @@ function crearCiudad(canvas, festejo) {
     const esNoc = Math.round(NOC.x / 8) === i && Math.round(NOC.z / 8) === j;
     if (s >= 0) { suc[s] = [X, Z]; B.push([X, Z, 3.6, 3.6, s ? 2.6 + rnd() * 1.4 : 3.4, s ? 1 : 2]); continue; }
     if (esNoc) { NOC.set(X, 0, Z); B.push([X, Z, 3.4, 3.4, 9.5, 3]); continue; }
-    if (festejo && i === 5 && j === 1) { B.push([X, Z, 5, 5, 12.5, 0]); continue; } // terraza del festejo
+    if (festejo && i === 5 && j === 1) { B.push([X, Z, 5.8, 5.8, 12.5, 0]); continue; } // terraza del festejo
     if (rnd() < 0.05) continue; // plaza
     for (const a of [-1, 1]) for (const b of [-1, 1]) {
       const wx = 2.1 + rnd() * 0.7, wz = 2.1 + rnd() * 0.7;
@@ -178,13 +178,13 @@ function crearCiudad(canvas, festejo) {
     [V(-50, 24, 40), V(6, 4, -6)],
   ];
   const fiesta = festejo && festejo(T, scene, u, px, AIRE + NIEBLA);
-  if (fiesta) K.splice(7, 1, fiesta.toma, fiesta.toma);
+  if (fiesta) K.splice(7, 1, fiesta.toma(false), fiesta.toma(false));
   const cp = new T.Vector3(), ct = new T.Vector3(); let W = 0, H = 0, mov = false;
   const api = {
     low() { r.setPixelRatio(1); r.setSize(W, H, false); px.value = H / 900; },
     tomas: K.length,
     size(w, h) {
-      W = w; H = h; mov = w < 900; const dpr = Math.min(devicePixelRatio || 1, mov ? 1.6 : 1.75);
+      W = w; H = h; mov = w < 900; if (fiesta) K[7] = K[8] = fiesta.toma(mov); const dpr = Math.min(devicePixelRatio || 1, mov ? 1.6 : 1.75);
       r.setPixelRatio(dpr); r.setSize(w, h, false); px.value = dpr * (h / 900);
       cam.aspect = w / h; cam.fov = mov ? 58 : 42;
       // el sujeto queda a la derecha (compu) o arriba (celular), libre del texto
@@ -198,7 +198,7 @@ function crearCiudad(canvas, festejo) {
       cp.y += Math.sin(f * Math.PI) * Math.min(14, K[i][0].distanceTo(K[i + 1][0]) * 0.16);
       const q = fiesta ? 1 - 0.85 * Math.max(0, 1 - Math.abs(k - 7)) : 1; // menos deriva en la toma cercana
       cp.x += (mx * 1.6 + Math.sin(t * 0.11) * 0.7) * q; cp.y += my * 0.9 * q;
-      if (fiesta) { fiesta.ver(k); u.solY.value = 0.155 * Math.max(0, 1 - Math.abs(k - 7)); }
+      if (fiesta) { fiesta.ver(k); enl.forEach((m) => (m.visible = k < 6.6 || k > 7.9)); u.solY.value = fiesta.sol * Math.max(0, 1 - Math.abs(k - 7)); }
       cam.position.copy(cp); cam.lookAt(ct); cam.updateMatrixWorld();
       sky.material.uniforms.inv.value.copy(cam.projectionMatrixInverse); sky.material.uniforms.cw.value.copy(cam.matrixWorld);
       u.dia.value = dia; u.falla.value = falla; u.t.value = t; r.render(scene, cam);
