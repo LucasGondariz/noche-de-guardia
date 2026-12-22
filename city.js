@@ -178,13 +178,13 @@ function crearCiudad(canvas, festejo) {
     [V(-50, 24, 40), V(6, 4, -6)],
   ];
   const fiesta = festejo && festejo(T, scene, u, px, AIRE + NIEBLA);
-  if (fiesta) K.splice(7, 1, fiesta.toma(false), fiesta.toma(false));
+  if (fiesta) K.splice(7, 1, fiesta.toma(false, 1.7), fiesta.toma(false, 1.7));
   const cp = new T.Vector3(), ct = new T.Vector3(); let W = 0, H = 0, mov = false;
   const api = {
     low() { r.setPixelRatio(1); r.setSize(W, H, false); px.value = H / 900; },
     tomas: K.length,
     size(w, h) {
-      W = w; H = h; mov = w < 900; if (fiesta) K[7] = K[8] = fiesta.toma(mov); const dpr = Math.min(devicePixelRatio || 1, mov ? 1.6 : 1.75);
+      W = w; H = h; mov = w < 900; if (fiesta) K[7] = K[8] = fiesta.toma(mov, w / h); const dpr = Math.min(devicePixelRatio || 1, mov ? 1.6 : 1.75);
       r.setPixelRatio(dpr); r.setSize(w, h, false); px.value = dpr * (h / 900);
       cam.aspect = w / h; cam.fov = mov ? 58 : 42;
       // el sujeto queda a la derecha (compu) o arriba (celular), libre del texto

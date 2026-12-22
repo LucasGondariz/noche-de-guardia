@@ -95,7 +95,7 @@ window.crearFestejo = function (T, scene, u, px, LUZ) {
 
   return {
     // más lejos en celular, para que entre todo el equipo; el sol queda detrás de la cabeza del centro
-    toma(movil) { const d = movil ? 10.6 : 7.7; this.sol = 1.32 / d - 0.084; return [V(TX + 1 - d, TY + 1.05, TZ + d * 0.1), V(TX + 1, TY + (movil ? 1.5 : 1.45), TZ)]; },
+    toma(movil, asp) { const d = movil ? Math.max(7.7, 5.5 / asp) : Math.max(7.7, 14 / asp); this.sol = 1.32 / d - 0.084; return [V(TX + 1 - d, TY + 1.05, TZ + d * 0.1), V(TX + 1, TY + (movil ? 1.5 : 1.45), TZ)]; },
     ver(k) { g.visible = k > 5.4 && k < 8.6; coh.visible = k > 6.35; coh.material.uniforms.fi.value = Math.min(1, Math.max(0, (k - 6.35) * 2.2)); },
   };
 };
